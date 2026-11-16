@@ -18,7 +18,8 @@ class TaskRepository {
     fun search(criteria: TaskCriteria): List<Task> =
         tasks.values
             .filter {
-                (criteria.projectId == null || it.projectId == criteria.projectId) &&
+                it.status == TaskStatus.TODO &&
+                    (criteria.projectId == null || it.projectId == criteria.projectId) &&
                     (criteria.assigneeEmail == null || it.assigneeEmail == criteria.assigneeEmail)
             }.sortedBy { it.id.toString() }
 }
