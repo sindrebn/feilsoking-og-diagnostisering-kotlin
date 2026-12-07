@@ -22,3 +22,13 @@ API-et støtter opprettelse og listing av prosjekter, samt opprettelse, henting,
 listing, oppdatering og fullføring av oppgaver.
 
 Data lagres i minnet og forsvinner ved omstart; appen starter tom.
+
+## Prosjektfremdrift
+
+`GET /projects/{id}/summary` returnerer `projectId`, `totalTasks`,
+`completedTasks`, `openTasks` og `completionPercentage`. Alle oppgaver i
+prosjektet inngår, også fullførte. Prosenten er et desimaltall fra 0 til 100,
+uten eksplisitt avrunding; et tomt prosjekt gir 0.0. Ukjent prosjekt gir 404.
+Eksisterende oppgavelister viser fortsatt bare åpne oppgaver.
+
+Se [feilrapporten](docs/feilrapport.md) for undersøkelsesoppdraget.

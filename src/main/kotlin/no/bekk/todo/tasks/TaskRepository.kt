@@ -15,6 +15,9 @@ class TaskRepository {
         return task
     }
 
+    fun findAllByProjectId(projectId: UUID): List<Task> =
+        tasks.values.filter { it.projectId == projectId }.sortedBy { it.id.toString() }
+
     fun search(criteria: TaskCriteria): List<Task> =
         tasks.values
             .filter {

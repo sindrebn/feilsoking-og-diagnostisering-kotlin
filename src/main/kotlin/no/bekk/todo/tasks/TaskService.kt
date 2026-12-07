@@ -1,6 +1,7 @@
 package no.bekk.todo.tasks
 
 import no.bekk.todo.projects.ProjectService
+import no.bekk.todo.projects.ProjectSummaryService
 import no.bekk.todo.shared.NotFound
 import no.bekk.todo.tasks.api.CreateTaskRequest
 import no.bekk.todo.tasks.api.UpdateTaskRequest
@@ -11,6 +12,7 @@ import java.util.UUID
 class TaskService(
     private val repository: TaskRepository,
     private val projects: ProjectService,
+    private val summaries: ProjectSummaryService,
 ) {
     fun list(criteria: TaskCriteria): List<Task> {
         criteria.projectId?.let { projects.get(it) }
@@ -30,7 +32,7 @@ class TaskService(
                 input.assigneeEmail,
                 input.dueDate,
             ),
-        )
+        ).also { summaries.invalidate(it.projectId) }
     }
 
     fun update(

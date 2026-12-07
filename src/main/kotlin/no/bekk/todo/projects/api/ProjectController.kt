@@ -3,6 +3,8 @@ package no.bekk.todo.projects.api
 import jakarta.validation.Valid
 import no.bekk.todo.projects.Project
 import no.bekk.todo.projects.ProjectService
+import no.bekk.todo.projects.ProjectSummary
+import no.bekk.todo.projects.ProjectSummaryService
 import no.bekk.todo.tasks.Task
 import no.bekk.todo.tasks.TaskCriteria
 import no.bekk.todo.tasks.TaskService
@@ -21,6 +23,7 @@ import java.util.UUID
 class ProjectController(
     private val projects: ProjectService,
     private val tasks: TaskService,
+    private val summaries: ProjectSummaryService,
 ) {
     @GetMapping("/projects")
     fun list(): List<Project> = projects.list()
@@ -30,6 +33,9 @@ class ProjectController(
     fun create(
         @Valid @RequestBody input: CreateProjectRequest,
     ): Project = projects.create(input)
+
+    @GetMapping("/projects/{id}/summary")
+    fun summary(@PathVariable id: UUID): ProjectSummary = summaries.get(id)
 
     @GetMapping("/projects/{id}/tasks")
     fun tasks(
